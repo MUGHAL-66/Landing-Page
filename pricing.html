@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - TechStart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Pricing Section */
+        .pricing-section {
+            padding: 6rem 0;
+            background-color: #f8fafc;
+        }
+
+        .pricing-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .pricing-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #2D3748, #4F46E5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-header p {
+            color: #4A5568;
+            font-size: 1.125rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #4F46E5;
+            transform: scale(1.03);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #4F46E5;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-bottom-left-radius: 8px;
+        }
+
+        .pricing-card .card-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1A202C;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #4F46E5;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #4A5568;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2rem;
+        }
+
+        .features li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            color: #4A5568;
+        }
+
+        .features li i {
+            margin-right: 0.75rem;
+            color: #10b981;
+            font-size: 0.875rem;
+        }
+
+        .features li.disabled {
+            color: #cbd5e1;
+            text-decoration: line-through;
+        }
+
+        .features li.disabled i {
+            color: #e2e8f0;
+        }
+
+        .btn-pricing {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0.875rem 1.5rem;
+            border: 2px solid #4F46E5;
+            color: #4F46E5;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: transparent;
+            text-decoration: none;
+        }
+
+        .btn-pricing:hover {
+            background: #4F46E5;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .pricing-card.featured .btn-pricing {
+            background: #4F46E5;
+            color: white;
+        }
+
+        .pricing-card.featured .btn-pricing:hover {
+            background: #4338ca;
+            border-color: #4338ca;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="overlay"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <h2>TechStart</h2>
+            </a>
+            
+            <div class="hamburger" id="hamburger" aria-label="Toggle navigation" role="button" tabindex="0">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="features.html" class="nav-link"><i class="fas fa-star"></i> Features</a></li>
+                <li class="nav-item"><a href="pricing.html" class="nav-link active"><i class="fas fa-tag"></i> Pricing</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link"><i class="fas fa-users"></i> About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li class="nav-item"><a href="#get-started" class="nav-link nav-cta">Get Started <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="pricing-header">
+            <span class="subtitle">Pricing Plans</span>
+            <h1>Simple, Transparent Pricing</h1>
+            <p>Choose the perfect plan for your business needs</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <!-- Basic Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Starter</h3>
+                    <div class="price">$19<span>/month</span></div>
+                    <p>Perfect for small businesses</p>
+                </div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> 5 Projects</li>
+                    <li><i class="fas fa-check"></i> 10GB Storage</li>
+                    <li><i class="fas fa-check"></i> Basic Support</li>
+                    <li class="disabled"><i class="fas fa-times"></i> Advanced Analytics</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 24/7 Support</li>
+                </ul>
+                <a href="#" class="btn-pricing">Get Started</a>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="pricing-card featured">
+                <div class="popular-tag">Most Popular</div>
+                <div class="card-header">
+                    <h3>Professional</h3>
+                    <div class="price">$49<span>/month</span></div>
+                    <p>Ideal for growing teams</p>
+                </div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> 20 Projects</li>
+                    <li><i class="fas fa-check"></i> 50GB Storage</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                    <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 24/7 Support</li>
+                </ul>
+                <a href="#" class="btn-pricing">Get Started</a>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3>Enterprise</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <p>For large organizations</p>
+                </div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Unlimited Projects</li>
+                    <li><i class="fas fa-check"></i> 500GB Storage</li>
+                    <li><i class="fas fa-check"></i> 24/7 Support</li>
+                    <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                    <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                </ul>
+                <a href="#" class="btn-pricing">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" style="padding: 5rem 1.5rem; max-width: 800px; margin: 0 auto;">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Frequently Asked Questions</h2>
+        
+        <div class="faq-item" style="margin-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Can I change my plan later?</h3>
+            <p style="color: #4A5568; line-height: 1.6;">Yes, you can upgrade or downgrade your plan at any time. The changes will be applied at the start of your next billing cycle.</p>
+        </div>
+        
+        <div class="faq-item" style="margin-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Is there a free trial available?</h3>
+            <p style="color: #4A5568; line-height: 1.6;">Yes, we offer a 14-day free trial for all our plans. No credit card required to start your trial.</p>
+        </div>
+        
+        <div class="faq-item" style="margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">What payment methods do you accept?</h3>
+            <p style="color: #4A5568; line-height: 1.6;">We accept all major credit cards, PayPal, and bank transfers for annual subscriptions.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #1A202C; color: white; padding: 4rem 1.5rem;">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+            <div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;">TechStart</h3>
+                <p style="color: #CBD5E0; line-height: 1.6;">Innovating tomorrow's technology today. We help businesses grow with our cutting-edge solutions.</p>
+            </div>
+            <div>
+                <h4 style="font-size: 1.125rem; margin-bottom: 1.25rem;">Company</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 0.75rem;"><a href="about.html" style="color: #CBD5E0; text-decoration: none; transition: color 0.2s;">About Us</a></li>
+                    <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #CBD5E0; text-decoration: none; transition: color 0.2s;">Careers</a></li>
+                    <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #CBD5E0; text-decoration: none; transition: color 0.2s;">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-size: 1.125rem; margin-bottom: 1.25rem;">Resources</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #CBD5E0; text-decoration: none; transition: color 0.2s;">Documentation</a></li>
+                    <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #CBD5E0; text-decoration: none; transition: color 0.2s;">Help Center</a></li>
+                    <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #CBD5E0; text-decoration: none; transition: color 0.2s;">API Status</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-size: 1.125rem; margin-bottom: 1.25rem;">Contact</h4>
+                <address style="font-style: normal; color: #CBD5E0; line-height: 1.6;">
+                    123 Tech Street<br>
+                    San Francisco, CA 94107<br>
+                    <a href="mailto:hello@techstart.com" style="color: #818CF8; text-decoration: none;">hello@techstart.com</a>
+                </address>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid #2D3748; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <p style="color: #A0AEC0; margin: 0;">© 2023 TechStart. All rights reserved.</p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" style="color: #A0AEC0; text-decoration: none; transition: color 0.2s;">Privacy Policy</a>
+                <a href="#" style="color: #A0AEC0; text-decoration: none; transition: color 0.2s;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const overlay = document.querySelector('.overlay');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.classList.toggle('no-scroll');
+        });
+
+        // Close menu when clicking on a nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+    </script>
+</body>
+</html>
